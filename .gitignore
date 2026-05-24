@@ -1,0 +1,10 @@
+.vscode/
+data/
+.vscode/
+src/data/
+*.db
+*.db-wal
+*.db-shm
+build/
+install/
+log/

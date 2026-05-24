@@ -1,0 +1,17 @@
+#starting gazebo
+ros2 launch robot_spawn robot_gazebo.launch.py
+
+#cmds for compressing the video stream from gaebo
+ros2 run image_transport republish raw compressed --ros-args --remap in:=/head_camera/image_raw --remap out/compressed:=/head_camera/image_compressed
+
+#for vr 
+ros2 run ros_tcp_endpoint default_server_endpoint --ros-args -p ROS_IP:=10.0.0.192
+
+# for puppet brigde
+ros2 run vr_puppet_cpp vr_puppet --ros-args -p use_sim_time:=true
+
+# moveit servo node 
+ros2 launch robot_spawn vr_control.launch.py
+
+# swtich controller
+ros2 control switch_controllers --deactivate joint_trajectory_controller  --activate scaled_joint_trajectory_controller
